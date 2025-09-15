@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rightly Chat - Empower Your Rights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #ffca2c;
+            --gold-hover: #f0b90a;
+            --gold-light: #fff9e6;
+            --gold-soft: #fffcf2;
+            --blue-primary: #0066cc;
+            --blue-dark: #004d99;
+            --blue-navy: #003366;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --surface-white: #ffffff;
+            --surface-glass: rgba(255, 255, 255, 0.9);
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-soft) 50%, #fef7e0 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 202, 44, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+            padding: 16px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue-primary);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--gold-hover));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        /* removed hover movement on logo */
+        /* .logo-container:hover .logo-icon {
+            transform: scale(1.1) rotate(5deg);
+        } */
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--gold-hover));
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 60px 24px;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            color: var(--blue-navy);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .chat-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Chat Card */
+        .chat-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .chat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--gold-hover), var(--blue-primary));
+        }
+
+        .chat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-header {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--blue-navy);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .language-dropdown {
+            padding: 16px 20px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--surface-white);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 48px;
+        }
+
+        .language-dropdown:focus {
+            border-color: var(--primary-gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 202, 44, 0.1);
+        }
+
+        .query-input {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: rgba(249, 250, 251, 0.5);
+            line-height: 1.6;
+        }
+
+        .query-input:focus {
+            border-color: var(--primary-gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 202, 44, 0.1);
+            background: var(--surface-white);
+        }
+
+        .query-input::placeholder {
+            color: var(--text-light);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .mic-button, .send-button {
+            width: 56px;
+            height: 56px;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mic-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--gold-hover) 100%);
+            color: white;
+            box-shadow: 0 8px 32px rgba(255, 202, 44, 0.3);
+        }
+
+        .mic-button:hover, .send-button:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .mic-button:active, .send-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Tips Card */
+        .tips-card {
+            background: var(--surface-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 32px;
+            position: sticky;
+            top: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .tips-header {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--blue-primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-header::before {
+            content: '💡';
+            font-size: 20px;
+        }
+
+        .tips-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            margin-bottom: 16px;
+            padding-left: 32px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .tips-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--gold-hover));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tips-list li:nth-child(1)::before { content: '✓'; }
+        .tips-list li:nth-child(2)::before { content: '🎤'; }
+        .tips-list li:nth-child(3)::before { content: '🌐'; }
+        .tips-list li:nth-child(4)::before { content: '💬'; }
+        .tips-list li:nth-child(5)::before { content: '🔒'; }
+        .tips-list li:nth-child(6)::before { content: '🧠'; }
+
+        /* Footer */
+        .footer {
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(229, 231, 235, 0.3);
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .footer a {
+            color: var(--blue-primary);
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--blue-dark);
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 16px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .main-container {
+                padding: 40px 16px;
+            }
+
+            .chat-dashboard {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .chat-card {
+                padding: 24px;
+            }
+
+            .tips-card {
+                position: static;
+                order: -1;
+            }
+
+            .hero-section {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: row;
+                gap: 12px;
+            }
+
+            .mic-button, .send-button {
+                width: 48px;
+                height: 48px;
+                font-size: 16px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1);
+                transform: translateY(0);
+            }
+        }
+
+        .chat-card, .tips-card {
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .tips-card {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo-container">
+                <div class="logo-icon">
+                    <img src="M:\N R\logo.png"alt="logo" style="width:100%;height:100%;object-fit:contain;">
+                </div>
+                <span>Rightly</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chat.html">Chat</a>
+                <a href="learn.html">Learn</a>
+                <a href="fa.html">FAQs</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="dashboard-wrapper">
+            <section class="hero-section">
+                <h1 class="hero-title">Your Legal Rights, Simplified</h1>
+                <p class="hero-subtitle">Get instant legal guidance in your preferred language. Ask questions, understand your rights.</p>
+            </section>
+
+            <div class="chat-dashboard">
+                <div class="chat-card">
+                    <h2 class="chat-header">Got a problem ? Just tell us..</h2>
+                    <div class="input-area">
+                        <select class="language-dropdown">
+                            <option value="en">🇺🇸 English</option>
+                            <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+                            <option value="ta">🇮🇳 Tamil (தமிழ்)</option>
+                            <option value="te">🇮🇳 Telugu (తెలుగు)</option>
+                            <option value="kn">🇮🇳 Kannada (ಕನ್ನಡ)</option>
+                            <option value="ml">🇮🇳 Malayalam (മലയാളം)</option>
+                            <option value="bn">🇮🇳 Bengali (বাংলা)</option>
+                            <option value="mr">🇮🇳 Marathi (मराठी)</option>
+                            <option value="gu">🇮🇳 Gujarati (ગુજરાતી)</option>
+                            <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+                            <option value="or">🇮🇳 Odia (ଓଡ଼ିଆ)</option>
+                            <option value="as">🇮🇳 Assamese (অসমীয়া)</option>
+                            <option value="ur">🇮🇳 Urdu (اردو)</option>
+                        </select>
+                        
+                        <textarea 
+                            class="query-input" 
+                            placeholder="Describe your legal question or situation in detail. The more context you provide, the better we can assist you..."
+                        ></textarea>
+                        
+                        <div class="action-buttons">
+                            <button class="mic-button" title="Voice Input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="send-button" title="Send Message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <div class="tips-header">
+                        Quick Tips
+                    </div>
+                    <div class="tips-list">
+                        <ul>
+                            <li>Speak naturally – we'll find relevant laws for you.</li>
+                            <li>Use voice input or type your questions.</li>
+                            <li>Ask in any Indian language we support.</li>
+                            <li>Start with "I need help with..." if unsure.</li>
+                            <li>Your data stays private and secure.</li>
+                            <li>Try our legal awareness quizzes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            © 2025 Rightly. For educational purposes only – not a substitute for professional legal advice.
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Disclaimer</a>
+        </div>
+    </footer>
+
+    <script>
+        // Add some interactivity
+        document.querySelector('.query-input').addEventListener('focus', function() {
+            this.closest('.chat-card').style.transform = 'translateY(-4px)';
+        });
+
+        document.querySelector('.query-input').addEventListener('blur', function() {
+            if (!this.value) {
+                this.closest('.chat-card').style.transform = '';
+            }
+        });
+
+        // Mic button animation
+        document.querySelector('.mic-button').addEventListener('click', function() {
+            this.style.animation = 'pulse 1s infinite';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 3000);
+        });
+
+        // Add pulse animation for mic button
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rightly - FAQs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FFFACD;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: hsl(217, 100%, 64%);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0066cc;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .faq-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid #F0E68C;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: #DAA520;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: #FFFEF7;
+            border: 2px solid #F0E68C;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .faq-answer {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding-top: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust as needed */
+            padding-top: 15px;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '-';
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 24px;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-tags {
+            font-size: 14px;
+            color: #8B4513;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 20px 0;
+            border-top: 1px solid #F0E68C;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #2200ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .faq-section {
+                padding: 30px 20px;
+            }
+            .faq-question {
+                font-size: 16px;
+            }
+            .faq-answer {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <img src="M:\N R\logo.png" alt="Rightly Logo" class="logo-img">
+                    Rightly
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="fa.html" class="active">FAQs</a></li>
+                    <li><a href="contact.html">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="faq-section">
+                <h1 class="faq-title">FAQs — Basic Indian Laws</h1>
+                
+                <div class="search-container">
+                    <input type="text" id="faqSearch" onkeyup="filterFAQs()" placeholder="Search FAQs...">
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <span>© 2025 Rightly. Educational purposes only — not legal advice.</span>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const faqs = [
+            {
+                question: "What is an FIR and how do I file it?",
+                answer: "An FIR (First Information Report) is a document prepared by police when they receive information about a cognizable offence. You can file it at any police station. They must register it under Section 154 of the CrPC.",
+                tags: "Criminal Law"
+            },
+            {
+                question: "What are my rights during arrest?",
+                answer: "You have the right to know the reason for arrest, to remain silent, to call a lawyer, and to be produced before a magistrate within 24 hours (excluding journey time) as per Article 22 of the Constitution.",
+                tags: "Criminal Law"
+            },
+            {
+                question: "How can I file a consumer complaint?",
+                answer: "Under the Consumer Protection Act, you can file complaints online on E-Daakhil or at the District Consumer Commission for defective goods or deficient services. The complaint can be filed by the consumer, a group of consumers, or a legal heir.",
+                tags: "Consumer Law"
+            },
+            {
+                question: "What is domestic violence and how to seek help?",
+                answer: "Domestic violence includes physical, emotional, economic, or sexual abuse. Call 181 Women Helpline, contact a Protection Officer, or approach the Magistrate under the PWDVA, 2005.",
+                tags: "Family & Safety"
+            },
+            {
+                question: "What is the legal age of marriage in India?",
+                answer: "The legal age of marriage for women is 18 years and for men is 21 years. Marrying before this age is a punishable offense.",
+                tags: "Family Law"
+            },
+            {
+                question: "What is the Right to Information (RTI) Act?",
+                answer: "The RTI Act 2005 allows any citizen to request information from a 'public authority'. The public authority is required to reply expeditiously or within 30 days.",
+                tags: "Civil Rights"
+            },
+            {
+                question: "What is the penalty for sexual harassment at the workplace?",
+                answer: "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 provides for a complaint and redressal mechanism. The employer must constitute an Internal Complaints Committee (ICC) to investigate the complaint.",
+                tags: "Women's Rights"
+            },
+            {
+                question: "What is the minimum age for employment in India?",
+                answer: "Under the Child Labour (Prohibition and Regulation) Act, 1986, employment of children below 14 years is prohibited in any occupation or process, except in family-related enterprises.",
+                tags: "Labor Law"
+            },
+            {
+                question: "What is the Right to Education?",
+                answer: "Article 21A of the Constitution of India mandates that the State shall provide free and compulsory education to all children between 6 and 14 years in a manner determined by law.",
+                tags: "Civil Rights"
+            },
+            {
+                question: "What are my rights as a tenant?",
+                answer: "Your rights include a written rental agreement, a fixed security deposit, and protection against unfair eviction. The terms are primarily governed by the rental agreement and local laws.",
+                tags: "Property Law"
+            },
+            {
+                question: "What is the difference between bail and parole?",
+                answer: "Bail is a temporary release of an accused person awaiting trial, with conditions. Parole is the temporary release of a prisoner who agrees to certain conditions, after serving a part of their sentence.",
+                tags: "Criminal Law"
+            },
+            {
+                question: "What is the legal age for drinking alcohol?",
+                answer: "The legal drinking age varies by state, from 18 to 25 years. Some states have a complete ban on alcohol. It is crucial to check the specific law in your state.",
+                tags: "General Law"
+            },
+            {
+                question: "Can I get a refund if a product is defective?",
+                answer: "Yes, under the Consumer Protection Act, 2019, you have the right to a refund, replacement, or repair for defective products. You can file a complaint with the District Consumer Commission.",
+                tags: "Consumer Law"
+            },
+            {
+                question: "What is a Will and is it legally binding?",
+                answer: "A Will is a legal document that expresses a person's wishes as to how their property is to be distributed after their death. A valid Will is legally binding and governs the distribution of assets.",
+                tags: "Property Law"
+            },
+            {
+                question: "What are fundamental duties?",
+                answer: "Fundamental duties are moral obligations on all citizens of India. They are not enforceable by law but are meant to promote a sense of patriotism and unity. They are listed in Part IV-A of the Constitution.",
+                tags: "Constitutional Law"
+            },
+            {
+                question: "What is the role of the National Human Rights Commission (NHRC)?",
+                answer: "The NHRC is a statutory body established to protect and promote human rights. It can investigate violations of human rights, recommend actions, and spread awareness about human rights.",
+                tags: "Human Rights"
+            },
+            {
+                question: "What is the legal limit for blood alcohol while driving?",
+                answer: "The legal limit for blood alcohol content (BAC) for driving is 30 mg per 100 ml of blood. Driving with a BAC above this limit is a punishable offense under the Motor Vehicles Act.",
+                tags: "Motor Law"
+            },
+            {
+                question: "What is the punishment for dowry?",
+                answer: "The giving and taking of dowry are both offenses under the Dowry Prohibition Act, 1961. The punishment can be imprisonment for a term not less than five years and a fine.",
+                tags: "Family Law"
+            },
+            {
+                question: "Can I be arrested without a warrant?",
+                answer: "Yes, police can arrest you without a warrant for a 'cognizable offense' (a serious offense) as defined in the First Schedule of the Code of Criminal Procedure, 1973. For non-cognizable offenses, a warrant is required.",
+                tags: "Criminal Law"
+            },
+            {
+                question: "What is the importance of a Pan Card?",
+                answer: "A PAN (Permanent Account Number) is a ten-digit alphanumeric number issued by the Income Tax Department. It is a mandatory requirement for all major financial transactions and is also a valid identity proof.",
+                tags: "Financial Law"
+            }
+        ];
+
+        function renderFAQs() {
+            const faqList = document.getElementById('faqList');
+            faqList.innerHTML = '';
+            faqs.forEach((faq, index) => {
+                const faqItem = document.createElement('div');
+                faqItem.className = 'faq-item';
+                faqItem.innerHTML = `
+                    <div class="faq-question">
+                        <span>${faq.question}</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>${faq.answer}</p>
+                        <small class="faq-tags">${faq.tags}</small>
+                    </div>
+                `;
+                faqItem.addEventListener('click', () => {
+                    faqItem.classList.toggle('active');
+                });
+                faqList.appendChild(faqItem);
+            });
+        }
+
+        function filterFAQs() {
+            const searchQuery = document.getElementById('faqSearch').value.toLowerCase();
+            const filteredFAQs = faqs.filter(faq => 
+                faq.question.toLowerCase().includes(searchQuery) ||
+                faq.answer.toLowerCase().includes(searchQuery) ||
+                faq.tags.toLowerCase().includes(searchQuery)
+            );
+            
+            const faqList = document.getElementById('faqList');
+            faqList.innerHTML = '';
+            if (filteredFAQs.length > 0) {
+                filteredFAQs.forEach(faq => {
+                    const faqItem = document.createElement('div');
+                    faqItem.className = 'faq-item';
+                    faqItem.innerHTML = `
+                        <div class="faq-question">
+                            <span>${faq.question}</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>${faq.answer}</p>
+                            <small class="faq-tags">${faq.tags}</small>
+                        </div>
+                    `;
+                    faqItem.addEventListener('click', () => {
+                        faqItem.classList.toggle('active');
+                    });
+                    faqList.appendChild(faqItem);
+                });
+            } else {
+                faqList.innerHTML = '<p style="text-align: center; color: #666;">No FAQs found matching your search.</p>';
+            }
+        }
+
+        function showSection(section) {
+            alert(`Navigation to ${section} section - This would redirect to the ${section} page in a full application.`);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderFAQs);
+    </script>
+</body>
+</html>

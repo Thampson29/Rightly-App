@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rightly - Learn Your Rights Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FFFACD;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative; /* Added for the underline effect */
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: #DAA520; /* Color of the underline */
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #DAA520;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        .quiz-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .quiz-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+        }
+
+        .question h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            position: relative;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option label {
+            display: block;
+            background: #FFFEF7;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #F0E68C;
+            font-weight: 500;
+        }
+
+        .option label:hover {
+            background: #FFF8DC;
+            transform: translateY(-2px);
+        }
+
+        .option input[type="radio"]:checked + label {
+            background: #F0E68C;
+            border-color: #DAA520;
+            color: #8B4513;
+        }
+
+        /* Added for animation on correct/incorrect answer */
+        .option.correct label {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+            color: #1B5E20;
+            animation: pulse-correct 0.5s ease-out;
+        }
+
+        .option.incorrect label {
+            background: #FFCDD2;
+            border-color: #F44336;
+            color: #B71C1C;
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes pulse-correct {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #DAA520;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(218, 165, 32, 0.3);
+        }
+
+        .btn-secondary {
+            background: #F5F5DC;
+            color: #8B4513;
+            border: 2px solid #F0E68C;
+        }
+
+        .btn-secondary:hover {
+            background: #F0E68C;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .progress-card,
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .progress-card h3,
+        .info-card h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .badge {
+            background: #DAA520;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .info-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 20px 0;
+            border-top: 1px solid #F0E68C;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #DAA520;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .quiz-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-section {
+                padding: 30px 20px;
+            }
+            
+            .quiz-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #9ACD32;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-complete {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .quiz-complete h3 {
+            color: #DAA520;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-complete p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .restart-btn {
+            background: #DAA520;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <img src="M:\N R\logo.png" alt="Rightly Logo" class="logo-img">
+                    Rightly
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="learn.html" class="active">Learn</a></li>
+                    <li><a href="fa.html">FAQs</a></li>
+                    <li><a href="contact.html">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-section">
+                    <h1 class="quiz-title">Learn your rights — Quiz</h1>
+                    
+                    <div class="success-message" id="successMessage">
+                        Great! Your answer has been submitted.
+                    </div>
+
+                    <div class="question" id="questionContainer">
+                        <h3 id="questionText">Q1. Within how many hours must an arrested person be produced before a magistrate?</h3>
+                        
+                        <div class="options" id="optionsContainer">
+                            <div class="option">
+                                <input type="radio" id="option1" name="answer" value="0">
+                                <label for="option1">12 hours</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="option2" name="answer" value="1">
+                                <label for="option2">24 hours</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="option3" name="answer" value="2">
+                                <label for="option3">48 hours</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="option4" name="answer" value="3">
+                                <label for="option4">72 hours</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-actions" id="quizActions">
+                        <button class="btn btn-primary" onclick="submitAnswer()">Submit</button>
+                        <button class="btn btn-secondary" onclick="nextQuestion()">Next</button>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="progress-card">
+                        <h3>Your progress</h3>
+                        <div class="progress-item">
+                            <span>Question:</span>
+                            <span><span id="currentQuestionNum">1</span> of <span id="totalQuestions">25</span></span>
+                        </div>
+                        <div class="progress-item">
+                            <span>Score:</span>
+                            <span id="score">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>Badge:</span>
+                            <span class="badge" id="badge">Learner</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Why this matters</h3>
+                        <p class="info-text">
+                            Understanding Indian law and your fundamental rights empowers you to make informed decisions and protect yourself and others in various situations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <span>© 2025 Rightly. Educational purposes only — not legal advice.</span>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentScore = 0;
+        let currentQuestion = 1;
+        const totalQuestions = 25;
+        let submitted = false; // Added to prevent multiple submissions
+
+        const questions = [
+            {
+                question: "Q1. Within how many hours must an arrested person be produced before a magistrate?",
+                options: ["12 hours", "24 hours", "48 hours", "72 hours"],
+                correct: 1
+            },
+            {
+                question: "Q2. What is the minimum age for marriage for women in India?",
+                options: ["16 years", "18 years", "21 years", "25 years"],
+                correct: 1
+            },
+            {
+                question: "Q3. Under the Right to Information Act, how many days does a public authority have to respond?",
+                options: ["15 days", "30 days", "45 days", "60 days"],
+                correct: 1
+            },
+            {
+                question: "Q4. Which Article of the Indian Constitution guarantees the Right to Equality?",
+                options: ["Article 12", "Article 14", "Article 16", "Article 18"],
+                correct: 1
+            },
+            {
+                question: "Q5. What is the minimum age for employment in hazardous occupations?",
+                options: ["14 years", "16 years", "18 years", "21 years"],
+                correct: 2
+            },
+            {
+                question: "Q6. Consumer complaints for goods worth less than ₹20 lakhs are filed in:",
+                options: ["District Forum", "State Commission", "National Commission", "Supreme Court"],
+                correct: 0
+            },
+            {
+                question: "Q7. The Right to Education is guaranteed under which Article?",
+                options: ["Article 19", "Article 21", "Article 21A", "Article 25"],
+                correct: 2
+            },
+            {
+                question: "Q8. What is the legal limit for alcohol in blood while driving (in mg/100ml)?",
+                options: ["20 mg", "30 mg", "40 mg", "50 mg"],
+                correct: 1
+            },
+            {
+                question: "Q9. Dowry is prohibited under which Act?",
+                options: ["Dowry Prohibition Act 1961", "Hindu Marriage Act 1955", "Domestic Violence Act 2005", "Women Protection Act 1986"],
+                correct: 0
+            },
+            {
+                question: "Q10. The minimum wage is revised every:",
+                options: ["2 years", "3 years", "5 years", "10 years"],
+                correct: 2
+            },
+            {
+                question: "Q11. Which Article provides the Right to Constitutional Remedies?",
+                options: ["Article 30", "Article 32", "Article 35", "Article 38"],
+                correct: 1
+            },
+            {
+                question: "Q12. The legal age to obtain a driving license for cars in India is:",
+                options: ["16 years", "17 years", "18 years", "21 years"],
+                correct: 2
+            },
+            {
+                question: "Q13. Under the Domestic Violence Act, who can file a complaint?",
+                options: ["Only the victim", "Victim or relative", "Any person", "Only police"],
+                correct: 1
+            },
+            {
+                question: "Q14. The Right to Privacy is recognized under which Article?",
+                options: ["Article 19", "Article 21", "Article 25", "Article 32"],
+                correct: 1
+            },
+            {
+                question: "Q15. Maternity leave under the Maternity Benefit Act is for:",
+                options: ["12 weeks", "16 weeks", "20 weeks", "26 weeks"],
+                correct: 3
+            },
+            {
+                question: "Q16. The Indian Evidence Act was enacted in:",
+                options: ["1860", "1872", "1882", "1890"],
+                correct: 1
+            },
+            {
+                question: "Q17. Section 498A of IPC deals with:",
+                options: ["Dowry death", "Cruelty by husband", "Domestic violence", "Sexual harassment"],
+                correct: 1
+            },
+            {
+                question: "Q18. The Consumer Protection Act covers:",
+                options: ["Only goods", "Only services", "Both goods and services", "Neither goods nor services"],
+                correct: 2
+            },
+            {
+                question: "Q19. The legal age of consent in India is:",
+                options: ["14 years", "16 years", "18 years", "21 years"],
+                correct: 2
+            },
+            {
+                question: "Q20. Which writ is issued to quash illegal detention?",
+                options: ["Mandamus", "Certiorari", "Habeas Corpus", "Prohibition"],
+                correct: 2
+            },
+            {
+                question: "Q21. The Juvenile Justice Act applies to persons below:",
+                options: ["16 years", "18 years", "21 years", "25 years"],
+                correct: 1
+            },
+            {
+                question: "Q22. Property rights are guaranteed under:",
+                options: ["Fundamental Rights", "Directive Principles", "Legal Rights", "Constitutional Rights"],
+                correct: 2
+            },
+            {
+                question: "Q23. The maximum punishment for dowry death under Section 304B is:",
+                options: ["7 years", "10 years", "14 years", "Life imprisonment"],
+                correct: 3
+            },
+            {
+                question: "Q24. Under the Child Labor Act, employment of children below 14 is:",
+                options: ["Allowed with restrictions", "Completely prohibited", "Allowed in family business", "Allowed with government permission"],
+                correct: 1
+            },
+            {
+                question: "Q25. The Right to Information Act came into force in:",
+                options: ["2005", "2006", "2007", "2008"],
+                correct: 0
+            }
+        ];
+
+        function submitAnswer() {
+            if (submitted) {
+                return; // Prevent double submission
+            }
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+            
+            if (!selectedAnswer) {
+                alert('Please select an answer before submitting.');
+                return;
+            }
+
+            submitted = true; // Mark as submitted
+            const currentQ = questions[currentQuestion - 1];
+            const isCorrect = parseInt(selectedAnswer.value) === currentQ.correct;
+            const selectedOptionDiv = selectedAnswer.closest('.option');
+
+            // Apply animation classes
+            if (isCorrect) {
+                currentScore++;
+                document.getElementById('score').textContent = currentScore;
+                updateBadge();
+                selectedOptionDiv.classList.add('correct');
+            } else {
+                selectedOptionDiv.classList.add('incorrect');
+                const correctOptionDiv = document.querySelector(`.option input[value="${currentQ.correct}"]`).closest('.option');
+                correctOptionDiv.classList.add('correct');
+            }
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            if (isCorrect) {
+                successMessage.textContent = 'Correct! Your answer has been submitted.';
+                successMessage.style.background = '#9ACD32';
+            } else {
+                successMessage.textContent = 'Incorrect. The correct answer is highlighted in green.';
+                successMessage.style.background = '#F44336';
+            }
+            successMessage.style.display = 'block';
+            
+            // Hide message and remove animation classes after a delay
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                selectedOptionDiv.classList.remove('correct', 'incorrect');
+                const correctOptionDiv = document.querySelector(`.option.correct`);
+                if (correctOptionDiv) {
+                    correctOptionDiv.classList.remove('correct');
+                }
+                submitted = false; // Allow submission again for the next question
+            }, 3000);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                document.getElementById('currentQuestionNum').textContent = currentQuestion;
+                loadQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+
+        function loadQuestion(questionNumber) {
+            const question = questions[questionNumber - 1];
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                
+                const optionId = `option${index + 1}`;
+                optionDiv.innerHTML = `
+                    <input type="radio" id="${optionId}" name="answer" value="${index}">
+                    <label for="${optionId}">${option}</label>
+                `;
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('badge');
+            const percentage = (currentScore / currentQuestion) * 100;
+            
+            if (percentage >= 90) {
+                badge.textContent = 'Legal Expert';
+                badge.style.background = '#8B4513';
+            } else if (percentage >= 70) {
+                badge.textContent = 'Rights Advocate';
+                badge.style.background = '#DAA520';
+            } else if (percentage >= 50) {
+                badge.textContent = 'Law Student';
+                badge.style.background = '#F4A460';
+            } else {
+                badge.textContent = 'Learner';
+                badge.style.background = '#DDD';
+                badge.style.color = '#666';
+            }
+        }
+
+        function showResults() {
+            const percentage = (currentScore / totalQuestions) * 100;
+            let grade = '';
+            
+            if (percentage >= 90) grade = 'Outstanding! You have excellent knowledge of Indian law.';
+            else if (percentage >= 70) grade = 'Great job! You have good understanding of your rights.';
+            else if (percentage >= 50) grade = 'Good effort! Continue learning to improve your knowledge.';
+            else grade = 'Keep studying! There\'s always room for improvement.';
+            
+            const resultHTML = `
+                <div class="quiz-complete">
+                    <h3>🎉 Quiz Complete!</h3>
+                    <p><strong>Final Score: ${currentScore} out of ${totalQuestions} (${percentage.toFixed(1)}%)</strong></p>
+                    <p>${grade}</p>
+                    <p>Understanding your rights and Indian law is crucial for every citizen. Keep learning!</p>
+                    <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again</button>
+                </div>
+            `;
+            
+            document.getElementById('questionContainer').innerHTML = resultHTML;
+            document.getElementById('quizActions').style.display = 'none';
+        }
+
+        function restartQuiz() {
+            currentScore = 0;
+            currentQuestion = 1;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('currentQuestionNum').textContent = '1';
+            document.getElementById('quizActions').style.display = 'flex';
+            
+            // Reset badge
+            const badge = document.getElementById('badge');
+            badge.textContent = 'Learner';
+            badge.style.background = '#DAA520';
+            badge.style.color = 'white';
+            
+            // Re-render the question container
+            document.getElementById('questionContainer').innerHTML = `
+                <h3 id="questionText"></h3>
+                <div class="options" id="optionsContainer"></div>
+            `;
+            
+            // Load first question
+            loadQuestion(1);
+        }
+
+        function showSection(section) {
+            alert(`Navigation to ${section} section - This would redirect to the ${section} page in a full application.`);
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            console.log('Indian Law Rights Quiz loaded successfully!');
+            loadQuestion(1);
+        });
+    </script>
+</body>
+</html>
